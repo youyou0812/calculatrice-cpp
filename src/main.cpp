@@ -39,7 +39,6 @@ int main() {
                 return 1; 
             }
 
-
             switch (*res) {
                 case 1:
                     std::cout << "Le résultat est " << addition(a,b) << "\n";
@@ -54,8 +53,14 @@ int main() {
                     break;
 
                 case 4:
+                    if (b == 0) {
+                        std::cout << "impossible de diviser par 0" << "\n";
+                        return 1;
+                    }
+                    else {
                     std::cout << "Le résultat est " << division(a,b) << "\n";
                     break;
+                    }
             }
         }
     }
