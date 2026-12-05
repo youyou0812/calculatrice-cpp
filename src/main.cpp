@@ -9,7 +9,7 @@ std::optional<int> demande() { // fonction qui renvoie int ou nullopt
         return a; // renvoie int si a est int
 }
     else {
-        std::cout << "erreur, veuillez entrer un nombre" << "\n";
+        std::cout << "erreur, veuillez entrer un chiffre" << "\n";
         return std::nullopt; // renvoie nullopt (None)
 }
 
@@ -22,39 +22,41 @@ int main() {
 
         if (*res > 4 || *res < 1) {
             std::cout << "Le chiffre doit être entre 1 et 4" << "\n";
-        
         }
+
         else {
             double a,b;
-
-            std::cout << "Veuillez entrer un nombre a : " << "\n";
-            std::cout << "Veuillez entrer un nombre b : " << "\n";
             
+            std::cout << "Veuillez entrer un nombre a : " << "\n";
+            if (!(std::cin >> a)) {
+                std::cout << "Erreur type de a" << "\n"; 
+                return 1; // Le code s'arrete
+            }
 
-            if (std::cin >> a && std::cin >> b) {
+            std::cout << "Veuillez entrer un nombre b : " << "\n";
+            if (!(std::cin >> b)) {
+                std::cout << "Erreur type de b" << "\n";
+                return 1; 
+            }
 
-                switch (*res) {
-                    case 1:
+
+            switch (*res) {
+                case 1:
                     std::cout << "Le résultat est " << addition(a,b) << "\n";
                     break;
                     
-                    case 2:
+                case 2:
                     std::cout << "Le résultat est " << soustraction(a,b) << "\n";
                     break;
 
-                    case 3:
+                case 3:
                     std::cout << "Le résultat est " << multiplication(a,b) << "\n";
                     break;
 
-                    case 4:
+                case 4:
                     std::cout << "Le résultat est " << division(a,b) << "\n";
                     break;
-                }
             }
-            else {
-                std::cout << "On ne peut pas faire d'opérations" << "\n";
-            }
-            
         }
     }
     return 0;
