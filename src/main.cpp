@@ -30,7 +30,7 @@ int main() {
             std::cout << "Veuillez entrer un nombre a : " << "\n";
             if (!(std::cin >> a)) {
                 std::cout << "Erreur type de a" << "\n"; 
-                return 1; // Le code s'arrete
+                return 1; // Le code s'arrete avec une erreur code 1
             }
 
             std::cout << "Veuillez entrer un nombre b : " << "\n";
@@ -41,15 +41,15 @@ int main() {
 
             switch (*res) {
                 case 1:
-                    std::cout << "Le résultat est " << addition(a,b) << "\n";
+                    std::cout << "Le resultat est " << addition(a,b) << "\n";
                     break;
                     
                 case 2:
-                    std::cout << "Le résultat est " << soustraction(a,b) << "\n";
+                    std::cout << "Le resultat est " << soustraction(a,b) << "\n";
                     break;
 
                 case 3:
-                    std::cout << "Le résultat est " << multiplication(a,b) << "\n";
+                    std::cout << "Le resultat est " << multiplication(a,b) << "\n";
                     break;
 
                 case 4:
@@ -58,7 +58,7 @@ int main() {
                         return 1;
                     }
                     else {
-                    std::cout << "Le résultat est " << division(a,b) << "\n";
+                    std::cout << "Le resultat est " << division(a,b) << "\n";
                     break;
                     }
             }
